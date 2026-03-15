@@ -1,0 +1,25 @@
+---
+import { Input, ThemeSwitch } from 'free-astro-components'
+import VersionBadge from '../components/VersionBadge.astro';
+
+---
+
+<header class="fixed inset-x-0 top-0 bg-neutral-100/60 text-neutral-700 py-4 border-b border-neutral-300/50 backdrop-blur-xs z-20">
+	<div class="container mx-auto flex justify-between items-center pb-4 gap-8">
+		<a href="/" class="text-primary hover:text-secondary leading-none transition duration-300 ease-in-out">
+			<span class="block text-lg font-bold" >raylib.ref</span>
+			<span class="block text-md" >Interactive Raylib Reference</span>
+		</a>
+		<nav class="flex items-center gap-8">
+			<ThemeSwitch label="" />
+			<VersionBadge />
+		</nav>
+	</div>
+
+	<Input
+	  label=""
+	  placeholder="Search..."
+	  type="text"
+	/>
+
+</header>

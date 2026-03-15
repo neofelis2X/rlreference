@@ -1,0 +1,42 @@
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Badge } from '@astrojs/starlight/components';
+import { getCollection } from 'astro:content';
+
+// Get all entries from a collection.
+// Requires the name of the collection as an argument.
+const rl_enums = await getCollection('rl_enums');
+
+---
+
+<CardGrid>
+
+	{rl_enums.map( (rlenum) =>
+	<Card title={ rlenum.data.id} >
+		<Badge text="Enum" variant="note" />
+		<br>
+		<br>
+
+		{ rlenum.data.description }
+		<br>
+
+		<span>Fields</span>
+		
+		<table>
+			<tr>
+				<th>Name</th>
+				<th>Type</th>
+				<th>Description</th>
+			</tr>		
+			{ rlenum.data.values.map( (rlvalue) => <tr>
+					<td>{rlvalue.id}</td>
+					<td>{rlvalue.value}</td>
+					<td>{rlvalue.description}</td>
+				</tr>	
+				) }
+		</table>
+  	</Card>
+	)}
+
+</CardGrid>
